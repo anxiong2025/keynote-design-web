@@ -7,7 +7,7 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.static(path.join(__dirname)));
 
 // ── Load skills ────────────────────────
-const skillsDir = path.join(__dirname, 'skills');
+const skillsDir = path.join(__dirname, 'presets');
 const skills = {};
 
 fs.readdirSync(skillsDir)
