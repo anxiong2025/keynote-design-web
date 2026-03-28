@@ -1,124 +1,75 @@
-# Keynote Design
+# Keynote Design Web
 
-A Claude Code skill for generating professional, insight-driven presentations — from a topic, reference material, or both.
+AI-powered presentation generator with visual editor. Create professional keynote-quality slides from a topic or reference material.
 
-## What This Does
+> Looking for the Claude Code skill? See [keynote-design](https://github.com/anxiong2025/keynote-design) (standalone skill, no web server needed).
 
-**Keynote Design** generates Apple Keynote-quality HTML presentations with zero dependencies. It focuses on **content quality** — every slide must deliver a clear insight with evidence, not generic summaries.
+## Features
 
-### Two Ways to Use
+- **AI Slide Generation** — Describe a topic or paste reference material, get a full presentation
+- **6 Themes** — Black, Gradient, White, Wave, Minimal, Indigo
+- **11 Slide Types** — Title, Content, Quote, Two-Column, Diagram (5 styles), Stats, Hero Image, Code, Section, Closing
+- **Visual Editor** — Drag elements, edit text inline, add annotation boxes
+- **Presentation Mode** — Fullscreen with build animations and transitions
+- **PDF Export** — Print-based export with all slides rendered
+- **Content Presets** — JSON-based presets that control AI generation tone, structure, and quality
 
-1. **As a Claude Code Skill** — Type `/keynote-design` in Claude Code to generate self-contained HTML presentations
-2. **As a Web App** — Run the Express server for a visual editor with drag-and-drop, themes, and live presentation mode
-
-### Key Features
-
-- **Zero Dependencies** — Single HTML files with inline CSS/JS. Opens in any browser.
-- **Content Quality First** — Every title is an opinion, every point has evidence, every slide earns its place.
-- **11 Slide Types** — Title, Content, Quote, Two-Column, Diagram (5 styles), Stats, Hero Image, Hero Video, Code, Section, Closing
-- **8 Visual Presets** — Midnight, Neon Signal, Deep Indigo, Dark Botanical, Clean White, Paper Minimal, Electric Gradient, Ocean Wave
-- **Build Animations** — Step-by-step reveals, staggered entrances, Ken Burns, Magic Move (FLIP transitions)
-- **Responsive** — clamp()-based typography, dvh viewport units, breakpoints from 500px to 1440px+
-
-## Installation
-
-### As a Claude Code Skill
-
-Clone directly to your skills directory:
+## Quick Start
 
 ```bash
-git clone https://github.com/anxiong2025/keynote-design.git ~/.claude/skills/keynote-design
-```
-
-Then use it in Claude Code:
-
-```
-/keynote-design
-
-> "Create a 12-slide presentation about AI Agent architecture"
-```
-
-### As a Web App
-
-```bash
-git clone https://github.com/anxiong2025/keynote-design.git
-cd keynote-design
+git clone git@github.com:anxiong2025/keynote-design.git keynote-design-web
+cd keynote-design-web
 npm install
 node server.js
 ```
 
 Open [http://localhost:3456](http://localhost:3456)
 
-**Prerequisites for Web App:**
+### Prerequisites
+
 - Node.js 18+
 - Claude Code CLI configured (provides AI backend via `@anthropic-ai/claude-agent-sdk`)
 
-## Usage (Claude Code Skill)
+## Usage
 
-### Generate from a Topic
+### 1. Generate a Presentation
 
-```
-/keynote-design "Scaling AI Skills Across an Enterprise"
-```
-
-### Generate from Reference Material
-
-```
-/keynote-design from notes.md
-```
-
-The skill will:
-1. Analyze your content and plan a narrative arc
-2. Ask which visual preset matches your audience
-3. Generate a complete HTML presentation
-4. Open it in your browser
-
-### Workflow
-
-| Phase | What Happens |
-|-------|-------------|
-| **Plan** | Analyze topic/material, design narrative arc (problem → insight → proof → action) |
-| **Theme** | Choose from 8 presets or let the skill recommend based on content |
-| **Generate** | Output a single self-contained HTML file with all CSS/JS inline |
-| **Present** | Arrow keys to navigate, Space to advance builds, F for fullscreen |
-
-## Usage (Web App)
-
-### Generate
-- Enter a topic or paste reference material
-- Select a theme and skill preset
+- Enter a topic (e.g., "AI Agent Architecture") or paste reference text
+- Select a theme and content preset
 - Click **Generate**
 
-### Edit
+### 2. Edit Slides
+
 - **Click text** to edit inline
 - **Drag elements** to reposition
-- **Press T** to add text annotation boxes
-- **Add/delete slides** from the sidebar
+- **Press T** or click the **Text** button to add annotation boxes
+- **Add/delete slides** from the sidebar or top bar
 
-### Present
+### 3. Present
+
 - Click **Present** or press `F` for fullscreen
 - `Space` / `→` to advance, `←` to go back
 - `Esc` to exit
 
-### Export
-- Click **Export** for print-to-PDF
+### 4. Export PDF
 
-## Visual Presets
+- Click **Export** in the top bar
+- Use browser's "Save as PDF" in the print dialog
 
-| Preset | Vibe | Best For |
-|--------|------|----------|
-| Midnight | Dramatic, Apple-style, pure black | Keynotes, vision talks |
-| Neon Signal | Bold, futuristic, high-energy | Startup pitches, demos |
-| Deep Indigo | Thoughtful, technical, intellectual | Tech shares, deep dives |
-| Dark Botanical | Elegant, warm, premium | Design reviews, brand talks |
-| Clean White | Professional, clear, trustworthy | Business reports, formal |
-| Paper Minimal | Refined, editorial, quiet | Academic, design critique |
-| Electric Gradient | Energetic, creative, vivid | Product launches, creative |
-| Ocean Wave | Technical but warm, modern | Engineering talks, dev conf |
+## Keyboard Shortcuts
 
-## Content Presets (Web App)
+| Key | Action |
+|-----|--------|
+| `→` / `Space` | Next slide / build step |
+| `←` | Previous slide / build step |
+| `F` | Enter presentation mode |
+| `Esc` | Exit presentation mode |
+| `T` | Add text annotation |
+| `⌘+` / `⌘-` | Zoom in / out |
 
-The web app includes JSON-based content presets in `/presets/` that control AI generation tone, structure, and quality:
+## Content Presets
+
+Presets are JSON files in `/presets/` that control how AI generates content:
 
 | Preset | Style |
 |--------|-------|
@@ -129,38 +80,58 @@ The web app includes JSON-based content presets in `/presets/` that control AI g
 | `product-review` | Design review |
 | `business` | Business report |
 
-## Architecture
+### Creating a Custom Preset
 
-This skill uses **progressive disclosure** — the main `SKILL.md` is a concise map, with supporting files loaded on-demand:
+Create a JSON file in `/presets/`:
 
-| File | Purpose | Loaded When |
-|------|---------|-------------|
-| `SKILL.md` | Core workflow, slide types, HTML template | Always |
-| `style-presets.md` | 8 curated visual presets with fonts/colors/signatures | Choosing theme |
-| `viewport-base.css` | Mandatory responsive CSS (clamp, dvh, breakpoints) | Generating HTML |
-| `animation-patterns.md` | Entrance/transition/background animation reference | Generating HTML |
+```json
+{
+  "id": "my-preset",
+  "name": "My Preset",
+  "description": "Custom presentation style",
+  "theme": "black",
+  "structure": {
+    "required": [
+      { "type": "title", "note": "opening slide" },
+      { "type": "closing", "note": "call to action" }
+    ],
+    "preferred": ["content", "stats", "diagram"],
+    "avoid": ["two-col"],
+    "flow": "problem → solution → proof → action"
+  },
+  "tone": {
+    "voice": "confident and data-driven",
+    "banned": ["synergy", "leverage"],
+    "titleStyle": "short-punchy"
+  },
+  "density": "medium",
+  "contentRules": [
+    "Every claim must have a supporting data point",
+    "Use before/after comparisons to show impact"
+  ],
+  "examples": {
+    "goodTitle": "Deploy 3x Faster with CI Skills",
+    "badTitle": "Introduction to CI/CD Optimization"
+  }
+}
+```
 
-### Web App Files
+## Project Structure
 
-| File | Purpose |
-|------|---------|
-| `index.html` | Frontend: editor, themes, rendering, animations |
-| `server.js` | Express backend: prompt builder, Claude API |
-| `presets/*.json` | Content presets for AI generation |
+```
+keynote-design-web/
+  index.html         # Frontend (editor, themes, rendering, animations)
+  server.js          # Express backend (AI generation, prompt builder)
+  presets/            # Content preset JSON files
+  package.json
+```
 
-## Content Quality Philosophy
+## Tech Stack
 
-Great presentations are not summaries — they are arguments. Every slide must:
-
-1. **State an opinion** — Titles say what you believe, not what you'll discuss
-2. **Show evidence** — Data, examples, comparisons. Never vague claims.
-3. **Answer "So What?"** — Every point explains why the audience should care
-4. **Follow a narrative** — Problem → Context → Solution → Proof → Action
-
-## Requirements
-
-- [Claude Code](https://claude.ai/claude-code) CLI (for both skill and web app)
-- Node.js 18+ (for web app only)
+- **Frontend**: Vanilla HTML/CSS/JS (zero framework dependencies)
+- **Backend**: Express.js
+- **AI**: Claude via `@anthropic-ai/claude-agent-sdk`
+- **Diagrams**: Built-in HTML renderer + Mermaid.js fallback
 
 ## License
 
