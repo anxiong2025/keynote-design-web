@@ -1,0 +1,43 @@
+{
+  "id": "business",
+  "name": "商务汇报",
+  "description": "专业商务风格 — 数据驱动、结构清晰、稳重",
+  "icon": "",
+
+  "theme": "white",
+  "animation": {
+    "level": "conservative",
+    "titleGradient": false,
+    "shimmer": false,
+    "particles": false,
+    "glowPulse": false,
+    "buildMode": "step-by-step"
+  },
+
+  "structure": {
+    "required": [
+      { "type": "title", "role": "open", "note": "项目/公司名 + 日期/场合" },
+      { "type": "closing", "role": "close", "note": "行动号召或联系方式" }
+    ],
+    "preferred": ["content", "two-col"],
+    "avoid": [],
+    "flow": "context → problem → solution → comparison → results → next-steps → close"
+  },
+
+  "tone": {
+    "voice": "professional, data-driven, concise",
+    "banned": [],
+    "maxWordsPerPoint": 18,
+    "maxPointsPerSlide": 5,
+    "titleStyle": "descriptive"
+  },
+
+  "density": "medium",
+
+  "examples": {
+    "goodTitle": "Q4 增长策略",
+    "badTitle": "关于第四季度公司业务增长策略的全面规划与分析",
+    "goodPoint": "客户留存率提升至 92%，同比增长 15%",
+    "badPoint": "留存好了很多"
+  }
+}

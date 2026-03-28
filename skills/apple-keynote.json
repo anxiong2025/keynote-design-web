@@ -1,0 +1,55 @@
+{
+  "id": "apple-keynote",
+  "name": "Apple Keynote",
+  "description": "Apple 发布会风格 — 极简、戏剧化、One More Thing",
+  "icon": "",
+
+  "theme": "black",
+  "animation": {
+    "level": "dramatic",
+    "titleGradient": true,
+    "shimmer": true,
+    "particles": true,
+    "glowPulse": true,
+    "buildMode": "step-by-step"
+  },
+
+  "structure": {
+    "required": [
+      { "type": "title", "role": "open", "note": "产品/主题名，极简副标题" },
+      { "type": "section", "role": "transition", "note": "核心概念过渡页，只要一句话" },
+      { "type": "closing", "role": "close", "note": "口号式收尾" }
+    ],
+    "preferred": ["section", "content", "quote"],
+    "avoid": ["two-col"],
+    "flow": "vision → problem → breakthrough → demo-points → impact → one-more-thing → close"
+  },
+
+  "tone": {
+    "voice": "confident, visionary, conversational",
+    "banned": ["综上所述", "总而言之", "众所周知", "不言而喻"],
+    "maxWordsPerPoint": 12,
+    "maxPointsPerSlide": 3,
+    "titleStyle": "short-punchy"
+  },
+
+  "density": "minimal",
+
+  "contentRules": [
+    "每页只传达一个核心信息，用数据或对比来锚定",
+    "标题必须是观点，不是分类标签 — 告诉观众 So What",
+    "用'之前→之后'的对比结构展示产品价值",
+    "stats 页必须有对比基准（如 vs 上一代、vs 行业均值）",
+    "至少 1 页 quote 引用真实用户或内部数据佐证",
+    "closing 必须给出一个可执行的行动号召，不是空洞的口号"
+  ],
+
+  "examples": {
+    "goodTitle": "重新定义智能",
+    "badTitle": "基于深度学习的智能系统架构设计与优化方案",
+    "goodPoint": "快 2 倍，省电 40%",
+    "badPoint": "通过优化算法实现了性能的显著提升和能耗的大幅降低",
+    "goodEyebrow": "PERFORMANCE",
+    "badEyebrow": "关于性能方面的介绍"
+  }
+}

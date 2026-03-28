@@ -1,0 +1,44 @@
+{
+  "id": "product-demo",
+  "name": "功能演示",
+  "description": "产品功能演示/Demo — 展示流程、突出价值、清晰易懂",
+  "icon": "",
+
+  "theme": "white",
+  "animation": {
+    "level": "moderate",
+    "titleGradient": false,
+    "shimmer": false,
+    "particles": false,
+    "glowPulse": true,
+    "buildMode": "step-by-step"
+  },
+
+  "structure": {
+    "required": [
+      { "type": "title", "role": "open", "note": "产品/功能名 + 一句话价值主张" },
+      { "type": "closing", "role": "close", "note": "总结 + 下一步/试用入口" }
+    ],
+    "preferred": ["content", "two-col"],
+    "avoid": ["quote"],
+    "flow": "what-is-it → pain-point → how-it-works → key-features → demo-walkthrough → before-after → summary"
+  },
+
+  "tone": {
+    "voice": "clear, practical, benefit-driven",
+    "banned": [],
+    "maxWordsPerPoint": 16,
+    "maxPointsPerSlide": 5,
+    "titleStyle": "descriptive"
+  },
+
+  "density": "medium",
+
+  "examples": {
+    "goodTitle": "智能报表：3 步生成可视化分析",
+    "badTitle": "关于智能报表功能的详细介绍与使用说明",
+    "goodPoint": "拖拽配置替代 SQL，分析师人效提升 60%",
+    "badPoint": "这个功能很方便好用",
+    "goodEyebrow": "核心流程"
+  }
+}

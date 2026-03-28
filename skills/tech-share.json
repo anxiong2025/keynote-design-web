@@ -1,0 +1,42 @@
+{
+  "id": "tech-share",
+  "name": "技术分享",
+  "description": "工程师/架构师技术分享 — 问题驱动、方案对比、有深度",
+  "icon": "",
+
+  "theme": "indigo",
+  "animation": {
+    "level": "moderate",
+    "titleGradient": false,
+    "shimmer": false,
+    "particles": false,
+    "glowPulse": true,
+    "buildMode": "step-by-step"
+  },
+
+  "structure": {
+    "required": [
+      { "type": "title", "role": "open", "note": "技术主题 + 分享人" },
+      { "type": "closing", "role": "close", "note": "总结 + Q&A" }
+    ],
+    "preferred": ["content", "two-col"],
+    "avoid": [],
+    "flow": "problem → why-it-matters → approaches → our-solution → architecture → benchmarks → lessons → summary"
+  },
+
+  "tone": {
+    "voice": "technical, clear, practical",
+    "banned": [],
+    "maxWordsPerPoint": 18,
+    "maxPointsPerSlide": 5,
+    "titleStyle": "descriptive"
+  },
+
+  "density": "medium",
+
+  "examples": {
+    "goodTitle": "从 0 到 1 构建实时推荐系统",
+    "goodPoint": "P99 延迟从 200ms 降至 35ms",
+    "goodEyebrow": "ARCHITECTURE"
+  }
+}

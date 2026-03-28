@@ -1,0 +1,42 @@
+{
+  "id": "product-review",
+  "name": "产品评审",
+  "description": "PM 产品评审/需求宣讲 — 用户视角、数据支撑、路线图",
+  "icon": "",
+
+  "theme": "white",
+  "animation": {
+    "level": "conservative",
+    "titleGradient": false,
+    "shimmer": false,
+    "particles": false,
+    "glowPulse": false,
+    "buildMode": "step-by-step"
+  },
+
+  "structure": {
+    "required": [
+      { "type": "title", "role": "open", "note": "产品/功能名 + 版本/阶段" },
+      { "type": "closing", "role": "close", "note": "时间线/下一步/讨论" }
+    ],
+    "preferred": ["content", "two-col"],
+    "avoid": ["quote"],
+    "flow": "background → user-problem → goal-metrics → solution → user-flow → effort-estimate → risks → timeline → discussion"
+  },
+
+  "tone": {
+    "voice": "structured, user-centric, data-informed",
+    "banned": [],
+    "maxWordsPerPoint": 18,
+    "maxPointsPerSlide": 5,
+    "titleStyle": "descriptive"
+  },
+
+  "density": "medium",
+
+  "examples": {
+    "goodTitle": "智能推荐 V2 需求评审",
+    "goodPoint": "目标：DAU 点击率从 3.2% 提升至 5%",
+    "goodEyebrow": "用户问题"
+  }
+}

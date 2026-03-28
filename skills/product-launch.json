@@ -1,0 +1,44 @@
+{
+  "id": "product-launch",
+  "name": "产品发布",
+  "description": "产品发布会风格 — 功能亮点、用户价值、数据对比",
+  "icon": "",
+
+  "theme": "gradient",
+  "animation": {
+    "level": "dramatic",
+    "titleGradient": true,
+    "shimmer": true,
+    "particles": false,
+    "glowPulse": true,
+    "buildMode": "step-by-step"
+  },
+
+  "structure": {
+    "required": [
+      { "type": "title", "role": "open", "note": "产品名 + 一句话定位" },
+      { "type": "section", "role": "feature-intro", "note": "核心功能引出" },
+      { "type": "closing", "role": "close", "note": "上市信息/价格/CTA" }
+    ],
+    "preferred": ["section", "content", "two-col", "quote"],
+    "avoid": [],
+    "flow": "product-name → pain-point → solution → key-features → comparison → user-quote → pricing-or-availability → close"
+  },
+
+  "tone": {
+    "voice": "exciting, benefit-focused, clear",
+    "banned": [],
+    "maxWordsPerPoint": 15,
+    "maxPointsPerSlide": 4,
+    "titleStyle": "short-punchy"
+  },
+
+  "density": "minimal",
+
+  "examples": {
+    "goodTitle": "全新 Pro Max",
+    "badTitle": "全新升级版 Pro Max 系列产品正式发布介绍",
+    "goodPoint": "续航提升 50%，充电快 3 倍",
+    "badPoint": "电池进行了大幅度的优化和改进"
+  }
+}

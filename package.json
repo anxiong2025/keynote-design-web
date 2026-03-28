@@ -1,0 +1,17 @@
+{
+  "name": "keynote-design",
+  "version": "1.0.0",
+  "description": "AI-powered keynote presentation generator",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "^0.26.4",
+    "@anthropic-ai/claude-agent-sdk": "^0.2.85",
+    "@anthropic-ai/sdk": "^0.52.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.1018.0",
+    "@aws-sdk/credential-provider-ini": "^3.972.25",
+    "express": "^4.21.0"
+  }
+}
